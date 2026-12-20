@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aperture — A curated, responsive editorial image gallery with categories, tone filters, and an interactive lightbox viewer." />
+  <title>Aperture — Visual Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#gallery-grid" class="skip-link">Skip to gallery</a>
+
+  <!-- Top Editorial Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <p class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Curated Photographic Archive
+        </p>
+        <h1 class="site-title">Aperture</h1>
+        <p class="site-subtitle">
+          Quiet landscapes, sculpted concrete, and dusk-lit cityscapes — framed for closer inspection.
+        </p>
+      </div>
+
+      <div class="header-actions">
+        <!-- Search -->
+        <label class="search-field" for="search-input">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="20" y1="20" x2="16.2" y2="16.2" />
+          </svg>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Search title, place, tag…"
+            autocomplete="off"
+            aria-label="Search images"
+          />
+          <button
+            type="button"
+            id="search-clear"
+            class="search-clear"
+            aria-label="Clear search"
+            hidden
+          >
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </label>
+
+        <div class="header-buttons">
+          <!-- Upload local photo -->
+          <input
+            type="file"
+            id="upload-input"
+            accept="image/*"
+            multiple
+            hidden
+          />
+          <button
+            type="button"
+            id="upload-btn"
+            class="btn-ghost"
+            title="Add your own local photos to the gallery"
+          >
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            <span>Add</span>
+          </button>
+
+          <!-- Theme toggle -->
+          <button
+            type="button"
+            id="theme-toggle"
+            class="btn-icon"
+            aria-label="Switch to light theme"
+            title="Toggle Dark / Light theme"
+          >
+            <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" />
+              <line x1="12" y1="2.5" x2="12" y2="5" />
+              <line x1="12" y1="19" x2="12" y2="21.5" />
+              <line x1="2.5" y1="12" x2="5" y2="12" />
+              <line x1="19" y1="12" x2="21.5" y2="12" />
+              <line x1="5.2" y1="5.2" x2="7" y2="7" />
+              <line x1="17" y1="17" x2="18.8" y2="18.8" />
+              <line x1="18.8" y1="5.2" x2="17" y2="7" />
+              <line x1="7" y1="17" x2="5.2" y2="18.8" />
+            </svg>
+            <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Control Bar: Categories, Tone Filters, Layout Switcher -->
+  <div class="toolbar-wrap" id="toolbar-wrap">
+    <div class="container toolbar">
+      <!-- Category Pills -->
+      <nav class="category-nav" aria-label="Image categories">
+        <div class="category-list" id="category-list" role="tablist" aria-label="Filter by category">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </nav>
+
+      <!-- Right Controls: Tone Filter + Layout Switch -->
+      <div class="toolbar-controls">
+        <div class="tone-group" role="group" aria-label="Image color filter">
+          <span class="control-label">Tone</span>
+          <select id="tone-select" class="tone-select" aria-label="Select image filter tone">
+            <option value="original">Original</option>
+            <option value="noir">Noir B&amp;W</option>
+            <option value="warm">Warm Film</option>
+            <option value="cool">Cool Slate</option>
+            <option value="matte">Matte Fade</option>
+            <option value="vivid">High Contrast</option>
+          </select>
+        </div>
+
+        <div class="layout-switch" role="group" aria-label="Gallery layout">
+          <button
+            type="button"
+            class="layout-btn is-active"
+            data-layout="editorial"
+            aria-label="Editorial grid layout"
+            aria-pressed="true"
+            title="Editorial Grid"
+          >
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="8" height="8" rx="1.5" />
+              <rect x="13" y="3" width="8" height="8" rx="1.5" />
+              <rect x="3" y="13" width="12" height="8" rx="1.5" />
+              <rect x="17" y="13" width="4" height="8" rx="1.5" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="layout-btn"
+            data-layout="uniform"
+            aria-label="Uniform grid layout"
+            aria-pressed="false"
+            title="Uniform Grid"
+          >
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="8" height="8" rx="1.5" />
+              <rect x="13" y="3" width="8" height="8" rx="1.5" />
+              <rect x="3" y="13" width="8" height="8" rx="1.5" />
+              <rect x="13" y="13" width="8" height="8" rx="1.5" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="layout-btn"
+            data-layout="masonry"
+            aria-label="Masonry layout"
+            aria-pressed="false"
+            title="Masonry"
+          >
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="5.5" height="10" rx="1.2" />
+              <rect x="10.25" y="3" width="5.5" height="6" rx="1.2" />
+              <rect x="17.5" y="3" width="3.5" height="11" rx="1.2" />
+              <rect x="3" y="15" width="5.5" height="6" rx="1.2" />
+              <rect x="10.25" y="11" width="5.5" height="10" rx="1.2" />
+              <rect x="17.5" y="16" width="3.5" height="5" rx="1.2" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Gallery Canvas -->
+  <main class="container gallery-main">
+    <div class="gallery-meta-row">
+      <p class="results-summary" id="results-summary" aria-live="polite">
+        Showing 7 photographs
+      </p>
+      <button type="button" id="reset-filters-btn" class="text-link" hidden>
+        Reset filters
+      </button>
+    </div>
+
+    <section
+      id="gallery-grid"
+      class="gallery-grid"
+      data-layout="editorial"
+      data-tone="original"
+      aria-label="Photograph gallery"
+    >
+      <!-- Cards rendered dynamically by script.js -->
+    </section>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="empty-state" hidden>
+      <svg class="empty-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <circle cx="9" cy="10" r="1.5" />
+        <path d="M21 15l-4.5-4.5L7 20" />
+      </svg>
+      <h2 class="empty-title">No photographs match your view</h2>
+      <p class="empty-copy" id="empty-copy">
+        Try clearing your search or choosing a different category.
+      </p>
+      <button type="button" id="empty-reset-btn" class="btn-primary">
+        Show all photographs
+      </button>
+    </div>
+  </main>
+
+  <!-- Subtle Editorial Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">
+        <span class="footer-brand">Aperture</span> — Editorial Image Gallery
+      </p>
+      <div class="shortcut-hints" aria-label="Lightbox keyboard shortcuts">
+        <span><kbd>←</kbd> <kbd>→</kbd> Navigate</span>
+        <span><kbd>Space</kbd> Slideshow</span>
+        <span><kbd>Z</kbd> Zoom</span>
+        <span><kbd>F</kbd> Save</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Lightbox Dialog -->
+  <div
+    id="lightbox"
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-label="Image lightbox viewer"
+  >
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+
+    <!-- Slideshow Progress Line -->
+    <div class="slideshow-track" aria-hidden="true">
+      <div class="slideshow-bar" id="slideshow-bar"></div>
+    </div>
+
+    <!-- Lightbox Top Bar -->
+    <div class="lightbox-topbar">
+      <div class="lightbox-counter-group">
+        <span class="lightbox-counter" id="lb-counter">01 / 07</span>
+        <span class="lightbox-category-badge" id="lb-category">Nature</span>
+      </div>
+
+      <div class="lightbox-actions">
+        <!-- Tone Filter Quick Pills in Lightbox -->
+        <div class="lb-tone-wrap">
+          <select id="lb-tone-select" class="lb-tone-select" aria-label="Change image tone filter">
+            <option value="original">Original</option>
+            <option value="noir">Noir</option>
+            <option value="warm">Warm</option>
+            <option value="cool">Cool</option>
+            <option value="matte">Matte</option>
+            <option value="vivid">Vivid</option>
+          </select>
+        </div>
+
+        <button type="button" id="lb-play" class="lb-icon-btn" aria-label="Start slideshow" title="Slideshow (Space)">
+          <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true">
+            <polygon points="7,5 19,12 7,19" />
+          </svg>
+          <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="6" y="5" width="4" height="14" rx="1" />
+            <rect x="14" y="5" width="4" height="14" rx="1" />
+          </svg>
+        </button>
+
+        <button type="button" id="lb-zoom" class="lb-icon-btn" aria-label="Zoom image" aria-pressed="false" title="Zoom (Z)">
+          <svg class="icon icon-zoom-in" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="20" y1="20" x2="16.2" y2="16.2" />
+            <line x1="11" y1="8" x2="11" y2="14" />
+            <line x1="8" y1="11" x2="14" y2="11" />
+          </svg>
+          <svg class="icon icon-zoom-out" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="20" y1="20" x2="16.2" y2="16.2" />
+            <line x1="8" y1="11" x2="14" y2="11" />
+          </svg>
+        </button>
+
+        <button type="button" id="lb-favorite" class="lb-icon-btn" aria-label="Save to favorites" aria-pressed="false" title="Save (F)">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 20.5s-7-4.5-9-9.1A5.2 5.2 0 0 1 12 6.6a5.2 5.2 0 0 1 9 4.8c-2 4.6-9 9.1-9 9.1Z" />
+          </svg>
+        </button>
+
+        <button type="button" id="lb-info" class="lb-icon-btn is-active" aria-label="Toggle photo details" aria-pressed="true" title="Details (I)">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <line x1="12" y1="11" x2="12" y2="16" />
+            <circle cx="12" cy="7.8" r="0.6" class="icon-fill-dot" />
+          </svg>
+        </button>
+
+        <button type="button" id="lb-close" class="lb-icon-btn lb-close-btn" aria-label="Close lightbox" title="Close (Esc)">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Lightbox Stage -->
+    <div class="lightbox-stage" id="lightbox-stage">
+      <button type="button" id="lb-prev" class="lb-nav-btn lb-prev" aria-label="Previous image">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      </button>
+
+      <figure class="lb-figure" id="lb-figure">
+        <div class="lb-image-frame" id="lb-image-frame">
+          <img id="lb-image" src="" alt="" draggable="false" />
+        </div>
+      </figure>
+
+      <button type="button" id="lb-next" class="lb-nav-btn lb-next" aria-label="Next image">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Lightbox Bottom Caption & Thumbnail Filmstrip -->
+    <div class="lightbox-footer">
+      <div class="lb-caption" id="lb-caption">
+        <div class="lb-caption-main">
+          <h2 class="lb-title" id="lb-title"></h2>
+          <p class="lb-desc" id="lb-desc"></p>
+        </div>
+        <dl class="lb-specs" id="lb-specs">
+          <div class="lb-spec-item">
+            <dt>Location</dt>
+            <dd id="lb-location"></dd>
+          </div>
+          <div class="lb-spec-item">
+            <dt>Year</dt>
+            <dd id="lb-year"></dd>
+          </div>
+          <div class="lb-spec-item">
+            <dt>Camera</dt>
+            <dd id="lb-camera"></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="lb-filmstrip" id="lb-filmstrip" role="listbox" aria-label="Gallery thumbnails">
+        <!-- Thumbnails rendered dynamically by script.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Toast Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
